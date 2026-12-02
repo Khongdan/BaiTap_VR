@@ -45,3 +45,15 @@ Thumbs.db
 
 # Exclude optional BxB Studio sample .unitypackage (392 MB > GitHub 100 MB limit; ignored by Unity due to ~)
 Packages/dev.bxbstudio.mvc.community/Samples~/
+
+# Keep only BasicScene in Assets/Scenes on Git
+Assets/Scenes/BT_VR.unity
+Assets/Scenes/BT_VR.unity.meta
+Assets/Scenes/KhungCanhTuongTac.unity
+Assets/Scenes/KhungCanhTuongTac.unity.meta
+Assets/Scenes/BTTH_06.unity
+Assets/Scenes/BTTH_06.unity.meta
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/SampleScene.unity.meta
+Assets/Scenes/SampleScene.meta
+Assets/Scenes/SampleScene/

@@ -1,30 +1,29 @@
-# BaiTap_VR — Unity 6000.0.23f1 (URP)
+# VR_ST4_HUBT — Cảnh quan thiên nhiên 3D (`BasicScene`)
 
-Dự án bài tập thực hành Thực tế ảo (VR) & Đồ họa 3D trên **Unity 6000.0.23f1** (Universal Render Pipeline, ProBuilder, Polybrush, Terrain).
+Dự án Unity **`6000.0.23f1` (URP)** tập trung vào **`Assets/Scenes/BasicScene.unity`**.
 
-## Các Scene trong `Assets/Scenes/`
+## Nội dung chính trong `BasicScene.unity`
+- **Địa hình & Thiên nhiên (`Terrain` 500×500):** Dãy núi bao quanh, thung lũng, dòng sông uốn lượn đổ ra hồ nước, 3 lớp Texture (`Layer_Grass`, `Layer_Dirt`, `Layer_Rock`), cây Asset Store, Skybox bầu trời và ánh sáng `Directional Light`.
+- **Đường đất quanh hồ & Cầu đá:** Tuyến đường đất (`Layer_Dirt`) tô vòng quanh toàn bộ hồ nước nối 2 đầu cầu **`BridgeRockBroken`** (từ gói `MaximeBrunoni/BridgesPack`).
+- **Ngôi nhà hiện đại (`ModernHouse`):** Nhà 2 tầng dựng bằng ProBuilder với khung tối màu, 4 mặt vách kính trong suốt URP, sân hiên bậc thang, 2 bồn cây xanh, khung tranh trang trí và đèn nội thất.
+- **Chuyển động Animation (`.anim` + `Animator`):**
+  - **Guồng nước gỗ (`Waterwheel`)** quay liên tục bên bờ sông cạnh cầu (`Waterwheel_Spin.anim`).
+  - **Đàn chim bay lượn (`FlockOfBirds`)** gồm 6 chú chim vỗ cánh bay vòng trên thung lũng & hồ nước (`Bird_Flap.anim`, `Flock_OrbitBridge.anim`, `Flock_OrbitLake.anim`).
+  - **Ô tô (`ARCADE - FREE Racing Car`):** Gắn Animation quay 4 bánh xe (`Car_WheelsSpin.anim`) đồng bộ vận tốc vật lý (`WheelSpeed`), có trọng lực thật (`Rigidbody`) và bị chặn khi gặp sườn dốc cao / tường nhà / vật cản (`SimpleCarDrive.cs`).
+- **Hệ thống 2 Camera tách biệt:**
+  - **`Main Camera`:** Góc nhìn toàn cảnh + bay tự do (`FreeFlyCamera.cs`).
+  - **`CarCamera`:** Camera riêng bám sau ô tô để lái (`CarFollowCamera.cs`).
 
-1. **`BasicScene.unity`** — *Xây dựng cảnh quan thiên nhiên 3D (Skybox & Terrain)*
-   - Terrain `500 × 500 × 100` gồm 5 ngọn núi/dãy núi, thung lũng trung tâm, dòng sông uốn lượn đổ ra hồ nước.
-   - 3 lớp Terrain Texture (Cỏ, Đất, Đá kèm Normal Map), trồng rừng cây Asset Store bằng công cụ **Terrain Paint Trees** xung quanh hồ và sông.
-   - Skybox `Skybox_BauTroi` (`Skybox/Procedural`), `Directional Light` nắng xiên bóng đổ mềm, `Main Camera` toàn cảnh.
+## Phím điều khiển trong Game View
+- **`1`**: Chuyển sang **`Main Camera`** (Toàn cảnh + Bay tự do)
+  - `W / A / S / D` hoặc **Phím mũi tên**: bay tới / lùi / trái / phải
+  - `E / Space` và `Q / Ctrl`: bay lên / hạ xuống
+  - **Giữ chuột phải + rê chuột**: xoay góc nhìn 360° | **Shift**: bay nhanh | **Con lăn chuột**: chỉnh tốc độ | **`R`**: reset góc nhìn
+- **`2`**: Chuyển sang **`CarCamera`** (Lái ô tô)
+  - `W / S` hoặc **`↑ / ↓`**: chạy tiến / lùi
+  - `A / D` hoặc **`← / →`**: rẽ trái / phải
+  - **`Space`**: phanh | **`Shift`**: tăng tốc
+- **`C`**: Chuyển nhanh qua lại giữa **`Main Camera`** và **`CarCamera`**.
 
-2. **`BT_VR.unity`** — *Bài tập thực hành Tuần 4, 5, 6*
-   - Ngôi nhà văn phòng 2 tầng `OfficeHouse` + Khung tranh treo tường + Cây cảnh bồn đất dựng bằng **ProBuilder**.
-   - `PoliceCar_Animation` (*Asset Store Interceptor*): chạy vòng quanh nhà bằng Animation thuần hoặc Waypoint chỉnh sửa trực tiếp, có đèn pha, đèn nháy xanh-đỏ, hiệu ứng sáng và còi hú.
-   - `PlayerCar` (*Asset Store Interceptor*): điều khiển quanh nhà bằng `WASD` / phím mũi tên; khi chạm `Barrier_1..3` sẽ bốc khói, phát âm thanh va chạm và dừng hẳn (`R` để reset).
-   - Phím nhanh: `1 / 2 / 3` đổi góc nhìn camera, `M` đổi chế độ xe cảnh sát, `L` đèn, `K` còi, `R` reset xe.
-
-3. **`KhungCanhTuongTac.unity`** — *Tạo khung cảnh tương tác trong Unity (Công viên Đảo Đôi)*
-   - Terrain 2 đảo công viên + hồ nước xanh + rừng cây trồng bằng **Terrain Paint Trees** (*Happy Little Trees* + *BEDRILL*).
-   - 4 công trình dựng bằng **ProBuilder** (Cầu vòm bắc qua hồ, Cối xay gió có Animation quay cánh, Tháp hải đăng, Sân đỗ trực thăng Helipad) + 2 gò hoa **Polybrush**.
-   - Xe `Interceptor` lái qua cầu (`WASD` / mũi tên, `Space` phanh, `L` đèn, `K` còi, `R` reset), trực thăng `Helicopter` bay tuần tra bằng Animation, âm thanh sóng nước + gió + động cơ, Camera `1 / 2 (Cinematic Orbit) / 3`.
-
-4. **`BTTH_06.unity`** — *Thung lũng núi tuyết & Đường xuyên rừng*
-   - Có thể dựng lại bất cứ lúc nào từ menu Unity: **`Tools > HUBT > Build Scene BTTH_06 (Thung Lung Nui Tuyet)`**.
-
-## Menu dựng nhanh trong Unity Editor
-- `Tools > HUBT > Build BasicScene (Canh Quan Thien Nhien 3D)`
-- `Tools > HUBT > Build Scene BT_VR (Tuan 4, 5, 6)`
-- `Tools > HUBT > Build Scene BTTH_06 (Thung Lung Nui Tuyet)`
-- `Tools > HUBT > Build Scene KhungCanhTuongTac (Cong Vien Dao Xanh)`
+## Tối ưu cho GPU tích hợp (Intel UHD Graphics)
+- Đã tắt tự khởi chạy OpenXR trên PC (`Standalone Settings`), tắt `useFlipModelSwapchain` & `Windows GraphicsJobs`, hạ Shadow Map xuống `512`, tắt MSAA/HDR/Soft Shadows/Fog và bật `VSync` để tránh lỗi D3D11 timeout (TDR).
